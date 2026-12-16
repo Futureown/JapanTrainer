@@ -90,38 +90,48 @@ export function speak(say, opts) {
   return play(say, opts, turn);
 }
 
-/** Spielt mehrere Einträge nacheinander: { say, who } oder { knock: "soft" | "hard" }. */
+/** Spielt mehrere Einträge nacheinander: { say, who } oder { sound: Name aus SOUNDS }. */
 export async function playAll(items, onItem = () => {}) {
   stop();
   const mine = turn;
   for (let i = 0; i < items.length; i++) {
     onItem(i);
-    if (items[i].knock) await knock(items[i].knock);
+    if (items[i].sound) await effect(items[i].sound);
     else if (!(await play(items[i].say, items[i], mine))) return false;
     if (mine !== turn) return false;
-    await wait(items[i].knock ? 250 : 380);
+    await wait(items[i].sound ? 250 : 380);
     if (mine !== turn) return false;
   }
   return true;
 }
 
-async function knock(kind) {
+// Geräusche der Szenen: Zeitpunkte der Schläge in Sekunden, Tonhöhe von/bis, Lautstärke, Nachklang.
+const SOUNDS = {
+  soft: { hits: [0, 0.19], from: 420, to: 190, loud: 0.35, ring: 0.09 },
+  hard: { hits: [0, 0.24], from: 150, to: 55, loud: 0.9, ring: 0.2 },
+  clack: { hits: [0, 0.07], from: 680, to: 240, loud: 0.4, ring: 0.07 },
+  rattle: { hits: [0, 0.09, 0.17, 0.27, 0.35, 0.45, 0.53, 0.63], from: 520, to: 160, loud: 0.5, ring: 0.08 },
+  silence: { hits: [0.7] },
+};
+
+async function effect(name) {
+  const { hits, from, to, loud, ring } = SOUNDS[name];
   context();
-  const hard = kind === "hard";
-  const gap = hard ? 0.24 : 0.19;
-  for (let i = 0; i < 2; i++) {
-    const t = audio.currentTime + 0.03 + i * gap;
-    const osc = audio.createOscillator();
-    const gain = audio.createGain();
-    osc.type = "triangle";
-    osc.frequency.setValueAtTime(hard ? 150 : 420, t);
-    osc.frequency.exponentialRampToValueAtTime(hard ? 55 : 190, t + 0.08);
-    gain.gain.setValueAtTime(0.0001, t);
-    gain.gain.exponentialRampToValueAtTime(hard ? 0.9 : 0.35, t + 0.004);
-    gain.gain.exponentialRampToValueAtTime(0.0001, t + (hard ? 0.2 : 0.09));
-    osc.connect(gain).connect(audio.destination);
-    osc.start(t);
-    osc.stop(t + 0.25);
+  if (loud) {
+    for (const at of hits) {
+      const t = audio.currentTime + 0.03 + at;
+      const osc = audio.createOscillator();
+      const gain = audio.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(from, t);
+      osc.frequency.exponentialRampToValueAtTime(to, t + 0.08);
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(loud, t + 0.004);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + ring);
+      osc.connect(gain).connect(audio.destination);
+      osc.start(t);
+      osc.stop(t + 0.25);
+    }
   }
-  await wait(gap * 1000 + 280);
+  await wait(hits.at(-1) * 1000 + 280);
 }

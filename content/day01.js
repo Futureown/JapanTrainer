@@ -9,6 +9,15 @@ export default {
   id: 1,
   title: "Wer ist da?",
   lead: "Fünf Zeichen lesen und hören, was drei Figuren über sich verraten, wenn sie nur „Ich bin's“ sagen.",
+  cover: { text: "だれ？", faces: [["haru"], ["ren"], ["sensei"]] },
+
+  steps: {
+    schrift: { what: "あ い う え お lesen und schreiben", min: 6 },
+    woerter: { what: "Fünf Wörter aus diesen Zeichen", min: 4 },
+    szene: { what: "Drei Leute vor der Tür", min: 5 },
+    sprechen: { what: "Aufnehmen und vergleichen", min: 3 },
+    quiz: { what: "Sechs Fragen zur Absicht", min: 2 },
+  },
 
   characters: {
     yuki: { name: "Yuki", jp: "ユキ", note: "sitzt abends noch im Clubraum" },
@@ -106,15 +115,21 @@ export default {
     },
   ],
 
-  minimalPair: { a: { jp: "いえ", de: "Haus" }, b: { jp: "いいえ", de: "nein" } },
+  minimalPair: {
+    heading: "Haus oder nein?",
+    intro: "Der einzige Unterschied ist die Länge. Jedes Zeichen dauert einen Schlag.",
+    a: { jp: "いえ", say: "いえ", de: "Haus" },
+    b: { jp: "いいえ", say: "いいえ", de: "nein" },
+  },
 
   scene: {
     title: "Drei Mal klopfen",
+    hideNames: true, // beim ersten Hören steht vor der Tür nur „?“
     place: "Abends im Clubraum. Yuki ist allein. Es klopft.",
     ask: "Hör nur zu. Du musst nichts verstehen. Frag dich: Wie unterschiedlich klingen die drei, die vor der Tür stehen?",
     panels: [
       {
-        sfx: "コンコン", sfxDe: "klopf, klopf",
+        sfx: "コンコン", sfxDe: "klopf, klopf", sound: "soft",
         lines: [
           {
             who: "yuki", jp: "だれ？", say: "だれ？", romaji: "dare?",
@@ -140,7 +155,7 @@ export default {
         ],
       },
       {
-        sfx: "ドンドン", sfxDe: "bumm, bumm",
+        sfx: "ドンドン", sfxDe: "bumm, bumm", sound: "hard", loud: true,
         lines: [
           {
             who: "yuki", jp: "だれ？", say: "だれ？", romaji: "dare?",
@@ -173,7 +188,7 @@ export default {
         ],
       },
       {
-        sfx: "コンコン", sfxDe: "klopf, klopf",
+        sfx: "コンコン", sfxDe: "klopf, klopf", sound: "soft",
         lines: [
           {
             who: "yuki", jp: "もう！だれ？", say: "もう！だれ？", romaji: "mō! dare?",
@@ -272,4 +287,11 @@ export default {
       why: "Das i ist lang und danach kommt noch ein e. Jedes Zeichen zählt einen gleich langen Schlag: i-i-e.",
     },
   ],
+
+  can: [
+    "Du liest あいうえお ohne Lateinschrift.",
+    "Du hörst, was eine Figur mit 私, 僕 oder 俺 über sich verrät.",
+    "Du weißt, warum いいです oft „nein danke“ heißt.",
+  ],
+  tonight: "Schau fünf Minuten Anime und achte nur darauf, welches „Ich“ jede Figur benutzt. Mehr nicht.",
 };

@@ -4,7 +4,7 @@ Japanisch verstehen, wie es gemeint ist. 20 Minuten am Tag, mit Anime als Ziel u
 
 **App öffnen:** https://futureown.github.io/JapanTrainer/
 
-Stand: Tag 1 ist fertig, Tag 2 bis 14 sind geplant.
+Stand: Tag 1 und 2 sind fertig, Tag 3 bis 14 sind geplant.
 
 ## Auf dem Mac starten
 
@@ -20,9 +20,10 @@ Die App besteht nur aus statischen Dateien: kein Build, keine Abhängigkeiten, k
 
 | Pfad | Inhalt |
 |---|---|
-| `content/day01.js` | Alle Texte, Wörter, Szenen und Fragen von Tag 1 |
+| `content/day01.js`, `day02.js` | Alle Texte, Wörter, Szenen und Fragen eines Tages |
 | `content/readings.js` | Lesungen für japanische Wörter in deutschen Erklärungen |
 | `js/app.js` | Ansichten und Ablauf |
+| `js/review.js` | Karten zum Wiederholen |
 | `js/writing.js` | Schreibfeld und Prüfung der Striche |
 | `js/speech.js` | Abspielen der Aufnahmen |
 | `audio/` | Fertige Aufnahmen, normal und langsam |
@@ -57,4 +58,4 @@ Für die Aufnahmen gelten die Regeln von [VOICEVOX](https://voicevox.hiroshiba.j
 
 ## Einen neuen Tag anlegen
 
-`content/day01.js` als Vorlage kopieren, in `js/app.js` bei `days` und in `sw.js` bei `FILES` eintragen. Die Startseite zeigt bisher nur Tag 1 und muss dafür noch erweitert werden.
+`content/day02.js` als Vorlage kopieren, in `js/app.js` bei `days` und in `sw.js` bei `FILES` eintragen, dort auch die Nummer in `CACHE` erhöhen. Danach die Aufnahmen erzeugen.

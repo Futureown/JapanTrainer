@@ -5,11 +5,20 @@ export const voices = {
   // takt: Länge einer Silbe in Sekunden, damit いえ und いいえ sich genau um einen Schlag unterscheiden.
   wort: { name: "栗田まろん", style: "ノーマル", speed: 0.9, takt: 0.17 },
   yuki: { name: "春日部つむぎ", style: "ノーマル" },
-  haru: { name: "白上虎太郎", style: "ふつう", speed: 0.95 },
+  haru: {
+    name: "白上虎太郎", style: "ふつう", speed: 0.95,
+    lines: {
+      "ぼ、僕？怖くないよ。": { style: "びくびく" },
+      // Der ernste Haru: tiefer und ruhiger.
+      "俺の後ろに！": { pitch: -0.07, speed: 1 },
+      "俺が行く。": { pitch: -0.08, speed: 0.9 },
+    },
+  },
   ren: {
     name: "玄野武宏", style: "ノーマル",
     lines: { "おい！レンだ！": { style: "ツンギレ" }, "おい！": { style: "ツンギレ" } },
   },
+  neko: { name: "春日部つむぎ", style: "ノーマル", pitch: 0.12 },
   sensei: { name: "青山龍星", style: "ノーマル", speed: 0.95 },
 };
 

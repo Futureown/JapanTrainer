@@ -14,6 +14,7 @@
   --haru: #0c7f86;
   --ren: #c93458;
   --sensei: #4d5468;
+  --neko: #b5721a;
   --skin: #ffe9da;
   --sans: "Avenir Next", "Segoe UI", system-ui, sans-serif;
   --display: "Avenir Next Condensed", "Avenir Next", "Arial Narrow", system-ui, sans-serif;
@@ -34,6 +35,7 @@
     --haru: #4fc6cc;
     --ren: #ff7f9c;
     --sensei: #a9b2ca;
+  --neko: #e9a94e;
   }
 }
 
@@ -135,6 +137,8 @@ a { color: inherit; }
 .cover-text .row { margin-top: 0.5rem; }
 .day { font-weight: 600; color: var(--soft); }
 
+.due { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem; border: 2px solid var(--ink); padding: 0.9rem 1rem; }
+.answer { display: grid; gap: 0.8rem; max-width: 38rem; }
 .agenda, .weeks, .can { list-style: none; margin: 0; padding: 0; }
 .agenda li { border-top: 2px solid var(--ink); }
 .agenda li:last-child { border-bottom: 2px solid var(--ink); }
@@ -145,7 +149,10 @@ a { color: inherit; }
 @media (hover: hover) { .agenda a:hover { background: var(--panel); } }
 
 .weeks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 0.1rem 1.5rem; margin-bottom: 0.9rem; }
-.weeks li { display: flex; gap: 0.7rem; padding: 0.3rem 0; color: var(--soft); }
+.weeks li > * { display: flex; gap: 0.7rem; padding: 0.45rem 0; color: var(--soft); text-decoration: none; }
+.weeks a { color: var(--ink); }
+.weeks a span { text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 0.25em; }
+.weeks em { font-style: normal; font-weight: 600; color: var(--good); }
 .weeks b { min-width: 1.6rem; text-align: right; font-variant-numeric: tabular-nums; }
 .start footer { display: grid; gap: 0.3rem; border-top: 2px solid var(--rule); padding-top: 1rem; }
 .weeks .today { color: var(--ink); font-weight: 600; }
@@ -160,7 +167,7 @@ a { color: inherit; }
   padding: 0.8rem 0 calc(0.8rem + env(safe-area-inset-bottom));
   background: var(--paper); border-top: 2px solid var(--ink); z-index: 2;
 }
-.count { color: var(--soft); font-variant-numeric: tabular-nums; }
+.count { white-space: nowrap; color: var(--soft); font-variant-numeric: tabular-nums; }
 
 .facts { margin: 0; display: grid; align-content: start; gap: 0.15rem; max-width: 38rem; }
 .row + .facts { margin-top: 1.1rem; }
@@ -222,7 +229,9 @@ a { color: inherit; }
 .who-haru { --who: var(--haru); }
 .who-ren { --who: var(--ren); }
 .who-sensei { --who: var(--sensei); }
+.who-neko { --who: var(--neko); }
 .face { width: 3.4rem; aspect-ratio: 1; display: block; overflow: visible; }
+.unknown { display: grid; place-items: center; border: 2px dashed var(--soft); border-radius: 50%; font-size: 1.6rem; color: var(--soft); }
 .f-hair { fill: var(--who); stroke: #12131a; stroke-width: 1.8; stroke-linejoin: round; }
 .f-skin { fill: var(--skin); stroke: #12131a; stroke-width: 1.8; }
 .f-ink { fill: #12131a; }

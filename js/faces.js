@@ -19,6 +19,18 @@ const DRAW = {
     p("M23.5 37 Q26 34 28.5 37 M35.5 37 Q38 34 40.5 37", "f-line"),
     p("M27.5 44 Q32 50 36.5 44", "f-line"),
   ],
+  "haru-ernst": () => [
+    p("M19 30 C19 49 26 55 32 55 C38 55 45 49 45 30 C45 20 19 20 19 30 Z", "f-skin"),
+    p("M15 36 C10 18 22 9 33 10 C46 10 53 21 49 36 C47 32 46 29 44 27 C40 29 36 28 33 25 C29 29 22 29 20 28 C18 30 17 33 15 36 Z", "f-hair"),
+    eye(26, 38, 2.4), eye(38, 38, 2.4),
+    p("M22.5 33.5 L29 34.8 M41.5 33.5 L35 34.8", "f-line"),
+    p("M28.5 47 H35.5", "f-line"),
+  ],
+  neko: () => [
+    p("M12 34 L13 12 L25 21 C29 19.5 35 19.5 39 21 L51 12 L52 34 C53 48 43 55 32 55 C21 55 11 48 12 34 Z", "f-hair"),
+    eye(23, 35, 2.8), eye(41, 35, 2.8),
+    p("M27 43 Q29.5 46.5 32 43 Q34.5 46.5 37 43 M6 39 L17 40 M6 46 L17 44 M58 39 L47 40 M58 46 L47 44", "f-line"),
+  ],
   ren: () => [
     p("M19 30 C19 49 26 55 32 55 C38 55 45 49 45 30 C45 20 19 20 19 30 Z", "f-skin"),
     p("M15 38 L11 25 L18 24 L15 13 L25 16 L29 6 L36 15 L46 9 L46 20 L55 21 L49 38 L45 28 L39 30 L36 24 L30 31 L26 25 L20 30 Z", "f-hair"),
@@ -37,5 +49,6 @@ const DRAW = {
   ],
 };
 
-export const face = (who) =>
-  s("svg", { viewBox: "0 0 64 64", class: `face who-${who}`, "aria-hidden": "true" }, DRAW[who]());
+/** mood: anderer Gesichtsausdruck, zum Beispiel "ernst". */
+export const face = (who, mood) =>
+  s("svg", { viewBox: "0 0 64 64", class: `face who-${who}`, "aria-hidden": "true" }, DRAW[mood ? `${who}-${mood}` : who]());

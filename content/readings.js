@@ -7,5 +7,9 @@ export default {
   "ううん": "uun", "いや": "iya", "はい？": "hai?", "お願いします": "onegai shimasu",
   "すみません": "sumimasen", "どちら様ですか": "dochira-sama desu ka",
   "私": "watashi", "僕": "boku", "俺": "ore", "先生": "sensei",
-  "家": "ie", "上": "ue", "上だ！": "ue da!", "コンコン": "konkon", "ドンドン": "dondon",
+  "今の": "ima no", "え？": "e?", "何ですか": "nan desu ka", "お前": "omae", "の": "no", "さん": "san",
+  "こわい": "kowai", "くない": "kunai", "こっち！": "kotchi!", "が": "ga", "は": "wa", "私が行きます": "watashi ga ikimasu",
+  "シーン": "shīn", "ニャー": "nyā", "ワンワン": "wanwan", "っ": "stumm", "ここは": "koko wa", "高校": "kōkō", "声優": "seiyū",
+  "何その顔！": "nani sono kao!", "顔が広い": "kao ga hiroi", "かかってこい！": "kakatte koi!", "かかって": "kakatte",
+  "来て": "kite", "恋": "koi", "家": "ie", "上": "ue", "上だ！": "ue da!", "コンコン": "konkon", "ドンドン": "dondon",
 };

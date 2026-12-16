@@ -1,13 +1,15 @@
 import day1 from "../content/day01.js";
+import day2 from "../content/day02.js";
 import { h, jp, plain, rich, shuffle } from "./dom.js";
 import { isDone, markDone } from "./store.js";
 import { speak, playAll, stop, unlockAudio } from "./speech.js";
 import { Recorder, RecorderError } from "./recorder.js";
 import { writingPad } from "./writing.js";
 import { face } from "./faces.js";
+import { dueCards, viewReview } from "./review.js";
 
 const root = document.getElementById("app");
-const days = [day1];
+const days = [day1, day2];
 
 const OUTLINE = [
   "„Ich“ und was es verrät", "„Ich“ im Streit und im Ernst", "Ausrufe", "Staunen und Zweifeln", "Satzenden ね und よ",
@@ -23,13 +25,17 @@ const CREDITS = [
   ["青山龍星", "https://www.virvoxproject.com/voicevoxの利用規約"],
 ];
 
+// Beschreibung und Dauer stehen beim jeweiligen Tag. Schritte, die ein Tag nicht nennt, entfallen.
 const STEPS = [
-  { key: "schrift", name: "Schrift", what: "あ い う え お lesen und schreiben", min: 6, view: viewKana },
-  { key: "woerter", name: "Wörter", what: "Fünf Wörter aus diesen Zeichen", min: 4, view: viewWords },
-  { key: "szene", name: "Szene", what: "Drei Leute vor der Tür", min: 5, view: viewScene },
-  { key: "sprechen", name: "Nachsprechen", what: "Aufnehmen und vergleichen", min: 3, view: viewShadow },
-  { key: "quiz", name: "Was ist gemeint?", what: "Sechs Fragen zur Absicht", min: 2, view: viewQuiz },
+  { key: "wiederholen", name: "Wiederholen", view: (day, ctx) => viewReview(days.filter((d) => d.id < day.id), ctx) },
+  { key: "schrift", name: "Schrift", view: viewKana },
+  { key: "woerter", name: "Wörter", view: viewWords },
+  { key: "szene", name: "Szene", view: viewScene },
+  { key: "sprechen", name: "Nachsprechen", view: viewShadow },
+  { key: "quiz", name: "Was ist gemeint?", view: viewQuiz },
 ];
+
+const stepsOf = (day) => STEPS.filter((x) => day.steps[x.key]).map((x) => ({ ...x, ...day.steps[x.key] }));
 
 /* ---------- Bausteine ---------- */
 
@@ -143,7 +149,10 @@ function listenGame({ heading, intro, items, rounds }) {
 function viewKana(day, ctx) {
   const learn = day.kana.map((k) => () => {
     const char = jp(k.char);
-    const hook = [h("dt", {}, "Merkhilfe"), h("dd", {}, rich(k.hook))];
+    const hook = [
+      h("dt", {}, "Merkhilfe"), h("dd", {}, rich(k.hook)),
+      k.note && [h("dt", {}, "Druck und Hand"), h("dd", {}, rich(k.note))],
+    ].flat().filter(Boolean);
     const pad = writingPad(k, {
       onHide: (hide) => {
         char.textContent = hide ? "？" : k.char;
@@ -202,19 +211,14 @@ function viewWords(day, ctx) {
     const hint = h("p", { class: "lead" }, "Lies es zuerst laut. Du kennst jedes Zeichen.");
     return [title(jp(w.jp, { cls: "huge", known })), hint, reveal, answer];
   });
-  const { a, b } = day.minimalPair;
-  pages.push(listenGame({
-    heading: "Haus oder nein?",
-    intro: "Der einzige Unterschied ist die Länge. Jedes Zeichen dauert einen Schlag.",
-    items: [{ ...a, say: a.jp }, { ...b, say: b.jp }],
-    rounds: 6,
-  }));
+  const { heading, intro, a, b } = day.minimalPair;
+  pages.push(listenGame({ heading, intro: rich(intro), items: [a, b], rounds: 6 }));
   pager(ctx, pages);
 }
 
 const sceneItems = (scene) =>
   scene.panels.flatMap((p) => [
-    { knock: p.sfx.startsWith("ド") ? "hard" : "soft" },
+    { sound: p.sound },
     ...p.lines.map((l) => ({ say: l.say, who: l.who })),
   ]);
 
@@ -225,9 +229,16 @@ function viewScene(day, ctx) {
   function panels(withText) {
     const parts = []; // in derselben Reihenfolge wie sceneItems
     const els = scene.panels.map((p) => {
-      const sfx = h("div", { class: `sfx ${p.sfx.startsWith("ド") ? "hard" : ""}` },
+      const sfx = h("div", { class: `sfx ${p.loud ? "hard" : ""}` },
         jp(p.sfx), h("small", {}, p.sfxDe));
       parts.push(sfx);
+      const speaker = ({ who, mood }, open) => {
+        const { name, secret } = characters[who];
+        const hidden = !open && (secret || (scene.hideNames && who !== "yuki"));
+        return h("div", { class: "speaker" },
+          !open && secret ? h("span", { class: "face unknown", "aria-hidden": "true" }, "?") : face(who, mood),
+          h("span", {}, hidden ? (secret ? "Wer?" : "?") : name));
+      };
       const lines = p.lines.map((l) => {
         const detail = h("div", { class: "detail", hidden: true });
         const bubble = h("button", {
@@ -252,8 +263,7 @@ function viewScene(day, ctx) {
           },
         }, withText ? jp(l.jp, { known }) : h("span", { class: "mute", "aria-label": "Satz anhören" }, "• • •"));
         const row = h("div", { class: `line who-${l.who} ${l.who === "yuki" ? "inside" : "outside"}` },
-          h("div", { class: "speaker" }, face(l.who),
-            h("span", {}, withText ? characters[l.who].name : l.who === "yuki" ? "Yuki" : "?")),
+          speaker(l, withText),
           bubble, detail);
         parts.push(row);
         return row;
@@ -299,7 +309,7 @@ function viewScene(day, ctx) {
     () => [title(scene.insight.title),
       h("div", { class: "compare" }, scene.insight.rows.map((r) =>
         h("button", { type: "button", class: `card who-${r.who}`, onclick: () => speak(r.say, { who: r.who }) },
-          face(r.who), jp(r.jp, { known, cls: "large" }), h("span", {}, r.hears)))),
+          face(r.who, r.mood), jp(r.jp, { known, cls: "large" }), h("span", {}, r.hears)))),
       h("p", { class: "lead" }, rich(scene.insight.note))],
   ]);
 }
@@ -357,7 +367,7 @@ function viewShadow(day, ctx) {
     }, "record big");
 
     return [
-      h("div", { class: `say who-${x.who}` }, face(x.who), title(jp(x.jp, { known, cls: "large" }))),
+      h("div", { class: `say who-${x.who}` }, face(x.who, x.mood), title(jp(x.jp, { known, cls: "large" }))),
       h("p", { class: "lead" }, x.de),
       h("div", { class: "row" }, hear(x.say, { who: x.who }, "Original"),
         hear(x.say, { who: x.who, slow: true }, "Langsam"), romajiToggle(x.romaji)),
@@ -418,17 +428,19 @@ function viewQuiz(day, ctx) {
 
 /* ---------- Rahmen ---------- */
 
-const knownChars = (day) => new Set(day.kana.map((k) => k.char));
+/** Alle Zeichen, die bis einschließlich dieses Tages dran waren. */
+const knownChars = (day) => new Set(days.filter((d) => d.id <= day.id).flatMap((d) => d.kana.map((k) => k.char)));
 
 function viewLesson(day, key) {
-  const at = STEPS.findIndex((x) => x.key === key);
+  const steps = stepsOf(day);
+  const at = steps.findIndex((x) => x.key === key);
   if (at < 0) return (location.hash = "#/");
-  const step = STEPS[at];
-  const following = STEPS[at + 1];
+  const step = steps[at];
+  const following = steps[at + 1];
   const main = h("main", { class: "lesson" });
   const header = h("header", { class: "bar" },
     h("a", { href: "#/", class: "home" }, `Tag ${day.id}`),
-    h("ol", { class: "steps" }, STEPS.map((x, i) =>
+    h("ol", { class: "steps" }, steps.map((x, i) =>
       h("li", {}, h("a", {
         href: `#/tag/${day.id}/${x.key}`,
         class: isDone(day.id, x.key) ? "done" : "",
@@ -449,59 +461,80 @@ function viewLesson(day, key) {
 
 function viewDone(day, result) {
   leave = null;
-  const open = STEPS.filter((x) => !isDone(day.id, x.key));
+  const open = stepsOf(day).filter((x) => !isDone(day.id, x.key));
+  const tomorrow = days.find((d) => d.id === day.id + 1);
   show(
     h("header", { class: "bar" }, h("a", { href: "#/", class: "home" }, "Übersicht")),
     h("main", { class: "lesson done-page" },
       title(open.length ? "Quiz geschafft" : `Tag ${day.id} geschafft`),
       h("p", { class: "lead" }, result),
-      h("ul", { class: "can" },
-        h("li", {}, rich("Du liest あいうえお ohne Lateinschrift.")),
-        h("li", {}, rich("Du hörst, was eine Figur mit 私, 僕 oder 俺 über sich verrät.")),
-        h("li", {}, rich("Du weißt, warum いいです oft „nein danke“ heißt."))),
-      h("p", { class: "tip" }, h("strong", {}, "Für heute Abend: "),
-        "Schau fünf Minuten Anime und achte nur darauf, welches „Ich“ jede Figur benutzt. Mehr nicht."),
+      h("ul", { class: "can" }, day.can.map((x) => h("li", {}, rich(x)))),
+      h("p", { class: "tip" }, h("strong", {}, "Für heute Abend: "), rich(day.tonight)),
       open.length
         ? h("div", {}, h("p", {}, "Noch offen:"),
             h("div", { class: "row" }, open.map((x) => link(x.name, `#/tag/${day.id}/${x.key}`))))
-        : h("div", { class: "row" }, link("Zur Übersicht", "#/", "primary"))),
+        : h("div", { class: "row" }, link("Zur Übersicht", "#/", "primary"),
+            tomorrow && link(`Tag ${tomorrow.id} ansehen`, `#/tag/${tomorrow.id}/${stepsOf(tomorrow)[0].key}`))),
   );
 }
 
+const finished = (day) => stepsOf(day).every((x) => isDone(day.id, x.key));
+
 function viewHome() {
-  const day = days[0];
-  const next = STEPS.find((x) => !isDone(day.id, x.key));
-  const started = STEPS.some((x) => isDone(day.id, x.key));
+  const day = days.find((d) => !finished(d)) ?? days.at(-1);
+  const steps = stepsOf(day);
+  const next = steps.find((x) => !isDone(day.id, x.key));
+  const started = steps.some((x) => isDone(day.id, x.key));
+  // Steht das Wiederholen heute ohnehin an, braucht es keinen zweiten Hinweis.
+  const due = next?.key === "wiederholen" ? 0 : dueCards(days).length;
+  const planned = OUTLINE.length - days.length;
   show(
     h("header", { class: "bar" }, h("span", { class: "home" }, "JapanTrainer")),
     h("main", { class: "start" },
       h("section", { class: "cover" },
         h("div", { class: "cover-art", "aria-hidden": "true" },
-          h("span", { class: "cover-kana", lang: "ja" }, "だれ？"),
-          h("div", { class: "cover-faces" }, ["haru", "ren", "sensei"].map(face))),
+          h("span", { class: "cover-kana", lang: "ja" }, day.cover.text),
+          h("div", { class: "cover-faces" }, day.cover.faces.map(([who, mood]) => face(who, mood)))),
         h("div", { class: "cover-text" },
           h("p", { class: "day" }, `Tag ${day.id}`),
-          title(day.title),
-          h("p", { class: "lead" }, day.lead),
+          title(rich(day.title)),
+          h("p", { class: "lead" }, rich(day.lead)),
           h("div", { class: "row" },
             next
-              ? link(started ? `Weiter: ${next.name}` : "Tag 1 starten", `#/tag/${day.id}/${next.key}`, "primary big")
-              : link("Tag 1 wiederholen", `#/tag/${day.id}/${STEPS[0].key}`, "primary big")))),
+              ? link(started ? `Weiter: ${next.name}` : `Tag ${day.id} starten`, `#/tag/${day.id}/${next.key}`, "primary big")
+              : link(`Tag ${day.id} noch mal`, `#/tag/${day.id}/${steps[0].key}`, "primary big")))),
+      due > 0 && h("section", { class: "due" },
+        h("p", {}, h("strong", {}, due === 1 ? "1 Karte" : `${due} Karten`), " zum Wiederholen. Dauert nur ein paar Minuten."),
+        link("Jetzt wiederholen", "#/wiederholen")),
       h("section", {},
-        h("h2", {}, "Heute, etwa 20 Minuten"),
-        h("ol", { class: "agenda" }, STEPS.map((x) =>
+        h("h2", {}, `Tag ${day.id}, etwa ${steps.reduce((sum, x) => sum + x.min, 0)} Minuten`),
+        h("ol", { class: "agenda" }, steps.map((x) =>
           h("li", {}, h("a", { href: `#/tag/${day.id}/${x.key}`, class: isDone(day.id, x.key) ? "done" : "" },
             h("strong", {}, x.name), h("span", {}, rich(x.what)),
             h("em", {}, isDone(day.id, x.key) ? "erledigt" : `${x.min} Min.`)))))),
       h("section", {},
         h("h2", {}, "Deine zwei Wochen"),
-        h("ol", { class: "weeks" }, OUTLINE.map((t, i) =>
-          h("li", { class: i === 0 ? "today" : "" }, h("b", {}, i + 1), h("span", {}, rich(t))))),
-        h("p", { class: "fine" }, "Tag 2 bis 14 sind geplant, aber noch nicht gebaut.")),
+        h("ol", { class: "weeks" }, OUTLINE.map((text, i) => {
+          const built = days.find((d) => d.id === i + 1);
+          const label = [h("b", {}, i + 1), h("span", {}, rich(text)), built && finished(built) && h("em", {}, "fertig")];
+          return h("li", { class: built === day ? "today" : "" },
+            built ? h("a", { href: `#/tag/${built.id}/${stepsOf(built)[0].key}` }, label) : h("div", {}, label));
+        })),
+        planned > 0 && h("p", { class: "fine" }, `Tag ${days.length + 1} bis ${OUTLINE.length} sind geplant, aber noch nicht gebaut.`)),
       h("footer", { class: "fine" },
         h("p", {}, "Stimmen: ", CREDITS.map(([name, url], i) => [i ? ", " : "", h("a", { href: url, lang: "ja" }, `VOICEVOX:${name}`)])),
         h("p", {}, "Die Sätze sind künstlich gesprochen. Bitte verwende die Aufnahmen nicht außerhalb dieser App weiter."))),
   );
+}
+
+function viewDueCards() {
+  const main = h("main", { class: "lesson" });
+  show(h("header", { class: "bar" }, h("a", { href: "#/", class: "home" }, "Übersicht")), main);
+  viewReview(days, {
+    lastLabel: "Fertig",
+    mount: (body, nav) => main.replaceChildren(body, nav),
+    finish: () => (location.hash = "#/"),
+  });
 }
 
 function route() {
@@ -512,6 +545,7 @@ function route() {
   const day = m && days.find((d) => d.id === Number(m[1]));
   document.title = day ? `Tag ${day.id}: ${plain(day.title)}` : "JapanTrainer";
   if (day) viewLesson(day, m[2]);
+  else if (location.hash === "#/wiederholen") viewDueCards();
   else viewHome();
 }
 
