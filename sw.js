@@ -1,6 +1,6 @@
 // Macht die App offline nutzbar: online immer die neueste Fassung, sonst die gespeicherte.
 
-const CACHE = "japantrainer-5";
+const CACHE = "japantrainer-6";
 const FILES = [
   "./", "index.html", "manifest.webmanifest", "css/style.css",
   "js/app.js", "js/dom.js", "js/store.js", "js/speech.js", "js/recorder.js", "js/writing.js", "js/faces.js", "js/art.js", "js/cards.js", "js/lesson.js", "js/views.js",
