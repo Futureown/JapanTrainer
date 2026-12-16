@@ -6,7 +6,7 @@ Japanisch verstehen, wie es gemeint ist. 20 Minuten am Tag, mit Anime als Ziel u
 
 Aufgebaut wie eine Bahnlinie: JLPT-Stufen N5 bis N1 sind die Linien, Kapitel die Streckenabschnitte, Lektionen die Stationen. Für jede geschaffte Station gibt es einen Stempel.
 
-Stand: Station 1 und 2 sind fertig, der Rest von N5 ist geplant.
+Stand: Station 1 bis 3 sind fertig, der Rest von N5 ist geplant.
 
 ## Auf dem Mac starten
 
@@ -23,7 +23,7 @@ Die App besteht nur aus statischen Dateien: kein Build, keine Abhängigkeiten, k
 | Pfad | Inhalt |
 |---|---|
 | `content/curriculum.js` | Fahrplan: Stufen, Kapitel und Stationen |
-| `content/day01.js`, `day02.js` | Alle Texte, Wörter, Szenen und Fragen einer Station |
+| `content/day01.js` bis `day03.js` | Alle Texte, Wörter, Szenen und Fragen einer Station |
 | `content/readings.js` | Lesungen für japanische Wörter in deutschen Erklärungen |
 | `js/app.js` | Navigation |
 | `js/views.js` | Strecke, Station, Üben und Fortschritt |

@@ -12,5 +12,9 @@ export default {
   "あります": "arimasu", "います": "imasu", "私が行きます": "watashi ga ikimasu",
   "シーン": "shīn", "ニャー": "nyā", "ワンワン": "wanwan", "っ": "stumm", "ここは": "koko wa", "高校": "kōkō", "声優": "seiyū",
   "何その顔！": "nani sono kao!", "顔が広い": "kao ga hiroi", "かかってこい！": "kakatte koi!", "かかって": "kakatte",
-  "来て": "kite", "恋": "koi", "家": "ie", "上": "ue", "上だ！": "ue da!", "コンコン": "konkon", "ドンドン": "dondon",
+  "来て": "kite", "本当ですか": "hontō desu ka", "好きです": "suki desu", "愛してる": "aishiteru", "好き": "suki",
+  "遅い": "osoi", "遅い！": "osoi!", "遅いです": "osoi desu", "そうですね": "sō desu ne", "少し黙って": "sukoshi damatte", "少し": "sukoshi",
+  "異世界": "isekai", "世界": "sekai", "まあまあ": "mā mā", "ごめん": "gomen", "申し訳ありません": "mōshiwake arimasen", "ねえ": "nē", "おい": "oi",
+  "すごい": "sugoi", "すごいですね": "sugoi desu ne", "まさか": "masaka", "出てる": "deteru", "出ている": "dete iru", "ニヤリ": "niyari",
+  "はあ": "hā", "はあ？": "hā?", "いいなあ": "ii nā", "なあ": "nā", "恋": "koi", "家": "ie", "上": "ue", "上だ！": "ue da!", "コンコン": "konkon", "ドンドン": "dondon",
 };

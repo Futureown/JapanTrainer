@@ -328,7 +328,7 @@ small { font-size: 0.875rem; }
 .face { width: 3.4rem; aspect-ratio: 1; display: block; overflow: visible; }
 .landscape .face { width: auto; }
 .unknown { display: grid; place-items: center; border: 2px dashed var(--soft); border-radius: 50%; font-size: 1.6rem; color: var(--soft); }
-.f-hair { fill: var(--who); stroke: #13212f; stroke-width: 1.8; stroke-linejoin: round; } .f-skin { fill: var(--skin); stroke: #13212f; stroke-width: 1.8; } .f-ink { fill: #13212f; } .f-line, .f-glass { fill: none; stroke: #13212f; stroke-width: 1.8; stroke-linecap: round; }
+.f-hair { fill: var(--who); stroke: #13212f; stroke-width: 1.8; stroke-linejoin: round; } .f-skin { fill: var(--skin); stroke: #13212f; stroke-width: 1.8; } .f-ink { fill: #13212f; } .f-white { fill: #fff; stroke: #13212f; stroke-width: 1.8; } .f-mouth { fill: #8e2438; stroke: #13212f; stroke-width: 1.8; stroke-linejoin: round; } .f-line, .f-glass { fill: none; stroke: #13212f; stroke-width: 1.8; stroke-linecap: round; }
 
 /* Szene: ein Manga-Kasten je Moment */
 .comic { display: grid; gap: 1rem; }

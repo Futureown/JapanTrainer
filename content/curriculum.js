@@ -3,8 +3,9 @@
 
 import day1 from "./day01.js";
 import day2 from "./day02.js";
+import day3 from "./day03.js";
 
-export const days = [day1, day2];
+export const days = [day1, day2, day3];
 
 // Wörter und Kanji sind übliche Schätzungen, jeweils insgesamt bis zu dieser Stufe.
 // Offizielle Listen veröffentlicht der JLPT seit 2010 nicht mehr.
