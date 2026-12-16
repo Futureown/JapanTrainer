@@ -51,7 +51,8 @@ const HINTS = {
   shape: "Noch nicht ganz. Folge der Form langsam.",
 };
 
-export function writingPad(kana) {
+/** onHide(true), solange aus dem Kopf geschrieben wird: Dann darf das Zeichen nirgends stehen. */
+export function writingPad(kana, { onHide = () => {} } = {}) {
   const path = (d, cls) => s("path", { d, class: cls });
   const ghosts = kana.strokes.map((d) => path(d, "w-ghost"));
   const inks = kana.strokes.map((d) => path(d, "w-ink"));
@@ -59,7 +60,7 @@ export function writingPad(kana) {
   const dot = s("circle", { class: "w-dot", r: 4.5 });
   const svg = s(
     "svg",
-    { viewBox: "0 0 109 109", class: "pad", role: "img", "aria-label": `Schreibfeld für ${kana.char}` },
+    { viewBox: "0 0 109 109", class: "pad", role: "img", "aria-label": `Schreibfeld für den Laut ${kana.romaji}` },
     s("path", { d: "M54.5 4V105M4 54.5H105", class: "w-grid" }),
     ghosts, inks, live, dot,
   );
@@ -79,7 +80,7 @@ export function writingPad(kana) {
   function paint() {
     const finished = index >= total;
     const help = !fromMemory || misses >= 2;
-    svg.classList.toggle("memory", fromMemory);
+    onHide(fromMemory && !finished);
     ghosts.forEach((g, i) => {
       g.classList.toggle("current", i === index && help);
       g.classList.toggle("hidden", fromMemory && !(i === index && help));

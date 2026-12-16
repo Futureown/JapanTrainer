@@ -133,15 +133,23 @@ function listenGame({ heading, intro, items, rounds }) {
 /* ---------- Schritte ---------- */
 
 function viewKana(day, ctx) {
-  const learn = day.kana.map((k) => () =>
-    h("div", { class: "kana" },
+  const learn = day.kana.map((k) => () => {
+    const char = jp(k.char);
+    const hook = [h("dt", {}, "Merkhilfe"), h("dd", {}, rich(k.hook))];
+    const pad = writingPad(k, {
+      onHide: (hide) => {
+        char.textContent = hide ? "？" : k.char;
+        char.classList.toggle("mute", hide);
+        hook.forEach((el) => (el.hidden = hide)); // beschreibt die Form und würde sie verraten
+      },
+    });
+    return h("div", { class: "kana" },
       h("div", { class: "kana-head" },
-        title(h("span", {}, jp(k.char), h("span", { class: "romaji" }, k.romaji))),
+        title(h("span", {}, char, h("span", { class: "romaji" }, k.romaji))),
         hear(k.char)),
-      writingPad(k),
-      h("dl", { class: "facts" },
-        h("dt", {}, "Laut"), h("dd", {}, rich(k.sound)),
-        h("dt", {}, "Merkhilfe"), h("dd", {}, rich(k.hook)))));
+      pad,
+      h("dl", { class: "facts" }, h("dt", {}, "Laut"), h("dd", {}, rich(k.sound)), hook));
+  });
   pager(ctx, [
     ...learn,
     listenGame({
