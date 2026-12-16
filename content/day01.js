@@ -79,35 +79,35 @@ export default {
 
   words: [
     {
-      jp: "いい", say: "いい", romaji: "ii", core: "gut",
+      jlpt: "N5", jp: "いい", say: "いい", romaji: "ii", core: "gut",
       literal: "gut",
       meant: "Je nach Lage „gut“, „okay, mach“ oder „nein danke“. もういい heißt „Schluss jetzt, mir reicht's“.",
       anime: "もういい！ fällt oft mitten im Streit, kurz bevor jemand geht.",
       real: "Bietet dir jemand Tee an und du sagst いいです, versteht man meist „nein danke“. Für „ja, gern“ nimmst du お願いします.",
     },
     {
-      jp: "いいえ", say: "いいえ", romaji: "iie", core: "nein",
+      jlpt: "N5", jp: "いいえ", say: "いいえ", romaji: "iie", core: "nein",
       literal: "nein",
       meant: "Ein klares, förmliches Nein. Nach einem Dank bedeutet es „nicht der Rede wert“.",
       anime: "Sagen eher höfliche oder ältere Figuren. Freunde untereinander sagen ううん oder いや.",
-      real: "Ein direktes いいえ klingt schnell schroff. Meist lehnt man indirekt ab. Das ist das Thema von Tag 12.",
+      real: "Ein direktes いいえ klingt schnell schroff. Meist lehnt man indirekt ab. Das lernst du an Station 12.",
     },
     {
-      jp: "いえ", say: "いえ", romaji: "ie", core: "Haus",
+      jlpt: "N5", jp: "いえ", say: "いえ", romaji: "ie", core: "Haus",
       literal: "Haus, Zuhause",
       meant: "Das Gebäude, und je nach Satz auch das Zuhause oder die Familie.",
       anime: "In Geschichten über alte Familien steht 家 oft für das ganze Geschlecht samt Ehre und Pflichten.",
       real: "Achte auf die Länge: いえ ist kurz, いいえ hat ein langes i. Ein i mehr, und aus „Haus“ wird „nein“.",
     },
     {
-      jp: "うえ", say: "うえ", romaji: "ue", core: "oben",
+      jlpt: "N5", jp: "うえ", say: "うえ", romaji: "ue", core: "oben",
       literal: "oben, über",
       meant: "Die Richtung nach oben, aber auch jemand, der im Rang über dir steht.",
       anime: "上だ！ ruft jemand, wenn der Angriff von oben kommt.",
       real: "Auf Schildern und in Aufzügen siehst du dafür das Kanji 上.",
     },
     {
-      jp: "おい", say: "おい！", romaji: "oi", core: "hey!",
+      jlpt: "Umgangssprache", jp: "おい", say: "おい！", romaji: "oi", core: "hey!",
       literal: "hey",
       meant: "„Hey, du!“ Es fordert Aufmerksamkeit ein und klingt fast immer etwas grob.",
       anime: "Hörst du ständig, vor allem von Figuren wie Ren.",

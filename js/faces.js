@@ -49,6 +49,6 @@ const DRAW = {
   ],
 };
 
-/** mood: anderer Gesichtsausdruck, zum Beispiel "ernst". */
-export const face = (who, mood) =>
-  s("svg", { viewBox: "0 0 64 64", class: `face who-${who}`, "aria-hidden": "true" }, DRAW[mood ? `${who}-${mood}` : who]());
+/** mood: anderer Gesichtsausdruck, zum Beispiel "ernst". place: x, y, width, height innerhalb eines Bildes. */
+export const face = (who, mood, place = {}) =>
+  s("svg", { viewBox: "0 0 64 64", class: `face who-${who}`, "aria-hidden": "true", ...place }, DRAW[mood ? `${who}-${mood}` : who]());

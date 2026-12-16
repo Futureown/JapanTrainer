@@ -28,35 +28,38 @@ export function markDone(day, step) {
   navigator.storage?.persist?.().catch(() => {});
 }
 
-/* ---------- Karten zum Wiederholen ---------- */
+export const bestScore = (station) => state.best?.[station] ?? null;
 
-// Nach so vielen Tagen kommt eine Karte wieder, je nachdem, wie oft sie schon saß.
-const PAUSE = [1, 3, 7, 14, 30, 60];
-
-/** Datum nach der Uhr des Geräts, nicht nach Weltzeit. */
-function dayString(date, plus = 0) {
-  const d = new Date(date.getFullYear(), date.getMonth(), date.getDate() + plus);
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+/** Merkt sich das beste Quiz-Ergebnis: { right, total }. */
+export function saveScore(station, score) {
+  const old = bestScore(station);
+  if (old && old.right >= score.right) return;
+  state.best = { ...state.best, [station]: score };
+  write();
 }
 
-/** Wann ist die Karte dran? null, solange der Lernschritt dazu noch offen ist. */
-function dueDate(card) {
+/** Stationen, die jemand vor der Zeit geöffnet hat. */
+export const isForced = (station) => Boolean(state.open?.[station]);
+
+export function forceOpen(station) {
+  state.open = { ...state.open, [station]: true };
+  write();
+}
+
+/* ---------- Stärke der Karten ---------- */
+
+export const STRONGEST = 5;
+
+/** 0 = noch nicht gelernt, 1 = frisch, 5 = sitzt. Kein Verfallsdatum, nichts wird fällig. */
+export function strength(card) {
   const saved = state.cards?.[card.id];
-  if (saved) return saved.due;
-  const learned = state.done[card.day]?.[card.step];
-  return learned ? dayString(new Date(learned), PAUSE[0]) : null;
+  if (saved) return saved.s ?? Math.min(STRONGEST, (saved.box ?? 0) + 1); // ältere Stände hatten „box“
+  return state.done[card.day]?.[card.step] ? 1 : 0;
 }
 
-export function isDue(card) {
-  const due = dueDate(card);
-  return due !== null && due <= dayString(new Date());
-}
-
-export function grade(card, knew) {
-  const box = state.cards?.[card.id]?.box ?? 0;
-  // Zu früh geübt zählt nicht als Fortschritt, vergessen zählt immer.
-  if (knew && !isDue(card)) return;
-  const next = knew ? Math.min(box + 1, PAUSE.length - 1) : 0;
-  state.cards = { ...state.cards, [card.id]: { box: next, due: dayString(new Date(), PAUSE[next]) } };
+export function train(card, knew) {
+  const now = Math.max(1, strength(card));
+  const s = knew ? Math.min(STRONGEST, now + 1) : Math.max(1, now - 1);
+  state.cards = { ...state.cards, [card.id]: { s } };
   write();
 }

@@ -65,3 +65,9 @@ export function shuffle(list) {
 }
 
 export const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+export const btn = (label, onclick, cls = "") => h("button", { type: "button", class: `btn ${cls}`, onclick }, label);
+export const link = (label, href, cls = "") => h("a", { class: `btn ${cls}`, href }, label);
+
+/** Überschrift, auf die beim Seitenwechsel der Fokus springt. */
+export const title = (...text) => h("h1", { tabindex: "-1" }, text);

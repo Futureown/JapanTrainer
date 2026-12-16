@@ -4,7 +4,9 @@ Japanisch verstehen, wie es gemeint ist. 20 Minuten am Tag, mit Anime als Ziel u
 
 **App öffnen:** https://futureown.github.io/JapanTrainer/
 
-Stand: Tag 1 und 2 sind fertig, Tag 3 bis 14 sind geplant.
+Aufgebaut wie eine Bahnlinie: JLPT-Stufen N5 bis N1 sind die Linien, Kapitel die Streckenabschnitte, Lektionen die Stationen. Für jede geschaffte Station gibt es einen Stempel.
+
+Stand: Station 1 und 2 sind fertig, der Rest von N5 ist geplant.
 
 ## Auf dem Mac starten
 
@@ -20,10 +22,14 @@ Die App besteht nur aus statischen Dateien: kein Build, keine Abhängigkeiten, k
 
 | Pfad | Inhalt |
 |---|---|
-| `content/day01.js`, `day02.js` | Alle Texte, Wörter, Szenen und Fragen eines Tages |
+| `content/curriculum.js` | Fahrplan: Stufen, Kapitel und Stationen |
+| `content/day01.js`, `day02.js` | Alle Texte, Wörter, Szenen und Fragen einer Station |
 | `content/readings.js` | Lesungen für japanische Wörter in deutschen Erklärungen |
-| `js/app.js` | Ansichten und Ablauf |
-| `js/review.js` | Karten zum Wiederholen |
+| `js/app.js` | Navigation |
+| `js/views.js` | Strecke, Station, Üben und Fortschritt |
+| `js/lesson.js` | Die Abschnitte einer Lektion |
+| `js/art.js` | Landschaft, Schild, Ringe und Stempel |
+| `js/cards.js` | Karten zum Üben, mit Stärke 1 bis 5, ohne Termine |
 | `js/writing.js` | Schreibfeld und Prüfung der Striche |
 | `js/speech.js` | Abspielen der Aufnahmen |
 | `audio/` | Fertige Aufnahmen, normal und langsam |
@@ -56,6 +62,6 @@ VOICEVOX:栗田まろん, VOICEVOX:春日部つむぎ, VOICEVOX:白上虎太郎,
 
 Für die Aufnahmen gelten die Regeln von [VOICEVOX](https://voicevox.hiroshiba.jp/term/) und der jeweiligen Stimme. Sie sind Teil dieser App und nicht als loses Audiomaterial zur Weitergabe gedacht.
 
-## Einen neuen Tag anlegen
+## Eine neue Station anlegen
 
-`content/day02.js` als Vorlage kopieren, in `js/app.js` bei `days` und in `sw.js` bei `FILES` eintragen, dort auch die Nummer in `CACHE` erhöhen. Danach die Aufnahmen erzeugen.
+`content/day02.js` als Vorlage kopieren, in `content/curriculum.js` bei `days` und in `sw.js` bei `FILES` eintragen, dort auch die Nummer in `CACHE` erhöhen. Danach die Aufnahmen erzeugen.

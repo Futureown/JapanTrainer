@@ -8,7 +8,7 @@ export default {
   cover: { text: "こい！", faces: [["yuki"], ["haru", "ernst"], ["ren"]] },
 
   steps: {
-    wiederholen: { what: "Was von gestern hängen geblieben ist", min: 3 },
+    wiederholen: { what: "Zeichen und Wörter der letzten Station", min: 3 },
     schrift: { what: "か き く け こ lesen und schreiben", min: 5 },
     woerter: { what: "Sechs Wörter, zwei davon sind Befehle", min: 4 },
     szene: { what: "Ein Geräusch im alten Schulhaus", min: 4 },
@@ -48,7 +48,7 @@ export default {
     },
     {
       char: "く", romaji: "ku",
-      sound: "k mit dem entspannten u von gestern. In schneller Rede hört man das u oft kaum.",
+      sound: "k mit dem entspannten u, das du schon kennst. In schneller Rede hört man das u oft kaum.",
       hook: "Der offene Schnabel eines Kuckucks: „Ku-ckuck!“",
       strokes: ["M73 13 C62 24 46 37 31 47 C27 50 27 53 31 56 C46 67 63 81 76 93"],
     },
@@ -76,42 +76,42 @@ export default {
 
   words: [
     {
-      jp: "ここ", say: "ここ", romaji: "koko", core: "hier",
+      jlpt: "N5", jp: "ここ", say: "ここ", romaji: "koko", core: "hier",
       literal: "hier, dieser Ort",
       meant: "Der Ort, an dem ich gerade bin oder auf den ich direkt zeige.",
       anime: "ここは… murmelt, wer in einer fremden Welt aufwacht: „Wo bin ich …?“",
       real: "Zeig auf den Stadtplan, sag ここ, und jeder versteht dich.",
     },
     {
-      jp: "こうこう", say: "高校", romaji: "kōkō", core: "Oberschule",
+      jlpt: "N5", jp: "こうこう", say: "高校", romaji: "kōkō", core: "Oberschule",
       literal: "Oberschule",
       meant: "Die Schule für etwa 15- bis 18-Jährige. Das う wird hier nicht als u gesprochen: Nach einem o macht es das o nur länger.",
       anime: "Der Schauplatz unzähliger Serien, auch von unserer.",
       real: "Geschrieben siehst du meist die Kanji 高校. Die lernst du später, den Klang kennst du jetzt schon.",
     },
     {
-      jp: "こえ", say: "声", romaji: "koe", core: "Stimme",
+      jlpt: "N5", jp: "こえ", say: "声", romaji: "koe", core: "Stimme",
       literal: "Stimme",
       meant: "Die Stimme von Menschen, aber auch von Tieren. Eine Katze hat im Japanischen ebenfalls eine こえ.",
       anime: "Die Sprecher im Anime heißen 声優. In Japan sind manche von ihnen richtige Stars.",
       real: "Zwei klare Schläge: ko-e. Nicht zu „kö“ verschmelzen.",
     },
     {
-      jp: "かお", say: "顔", romaji: "kao", core: "Gesicht",
+      jlpt: "N5", jp: "かお", say: "顔", romaji: "kao", core: "Gesicht",
       literal: "Gesicht",
       meant: "Das Gesicht, oft auch der Gesichtsausdruck.",
       anime: "何その顔！ heißt „Was ist das denn für ein Gesicht!“",
       real: "Wer „ein breites Gesicht hat“, 顔が広い, kennt viele Leute. Mit dem Aussehen hat das nichts zu tun.",
     },
     {
-      jp: "こい！", say: "来い！", romaji: "koi!", core: "komm!",
+      jlpt: "N5, Befehlsform N4", jp: "こい！", say: "来い！", romaji: "koi!", core: "komm!",
       literal: "komm (Befehl)",
       meant: "„Komm her!“ oder „Na los, komm schon!“ Ein barscher Befehl.",
       anime: "かかってこい！ ruft, wer den Kampf will: „Greif mich doch an!“",
       real: "Zu Menschen sagst du besser 来て. Übrigens klingt 恋 genau gleich und heißt „Liebe“.",
     },
     {
-      jp: "いけ！", say: "行け！", romaji: "ike!", core: "los!",
+      jlpt: "N5, Befehlsform N4", jp: "いけ！", say: "行け！", romaji: "ike!", core: "los!",
       literal: "geh (Befehl)",
       meant: "„Los!“ Das kann Anfeuern sein oder ein harter Befehl. Das entscheidet die Situation.",
       anime: "Ruft man dem Team zu oder dem Monster, das angreifen soll.",
@@ -153,7 +153,7 @@ export default {
             literal: "I-, ich? Gruselig-nicht, weißt du.",
             meant: "„I-ich? Ich hab keine Angst.“ Das Stottern verrät das Gegenteil.",
             anime: "Das ist der Haru, den du kennst: 僕, weich und ein bisschen unsicher.",
-            real: "こわい heißt „gruselig“ und „ich habe Angst“ zugleich. Mit くない wird es verneint. Mehr dazu an Tag 9.",
+            real: "こわい heißt „gruselig“ und „ich habe Angst“ zugleich. Mit くない wird es verneint. Mehr dazu an Station 9.",
           },
         ],
       },
@@ -205,7 +205,7 @@ export default {
             literal: "Haru, jetzt, „ich“ so-genannt gesagt?",
             meant: "„Haru, hast du gerade ‚ore‘ gesagt?“ In Untertiteln geht der Satz verloren, denn da steht beide Male nur „ich“.",
             anime: "Wechselt eine Figur ihr „Ich“, bemerken es die anderen sofort. Es ist, als würde jemand die Maske abnehmen.",
-            real: "って kennst du von gestern: Es greift auf, was jemand gesagt hat.",
+            real: "って kennst du schon: Es greift auf, was jemand gesagt hat.",
           },
           {
             who: "haru", jp: "い、{言|い}ってないよ！{僕|ぼく}だよ、{僕|ぼく}！", say: "い、言ってないよ！僕だよ、僕！", romaji: "i, itte nai yo! boku da yo, boku!",
@@ -249,7 +249,7 @@ export default {
 
   quiz: [
     {
-      jp: "{俺|おれ}が{行|い}く。", say: "俺が行く。", who: "haru",
+      jp: "{俺|おれ}が{行|い}く。", say: "俺が行く。", who: "haru", mood: "ernst",
       q: "Was betont Haru mit diesem Satz?",
       options: ["Dass er geht und niemand sonst", "Dass er jetzt sofort geht", "Dass alle zusammen gehen"],
       right: 0,
