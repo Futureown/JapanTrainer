@@ -2,6 +2,8 @@
 
 Japanisch verstehen, wie es gemeint ist. 20 Minuten am Tag, mit Anime als Ziel und eigener Schrift von Anfang an.
 
+**App öffnen:** https://futureown.github.io/JapanTrainer/
+
 Stand: Tag 1 ist fertig, Tag 2 bis 14 sind geplant.
 
 ## Auf dem Mac starten
@@ -22,10 +24,35 @@ Die App besteht nur aus statischen Dateien: kein Build, keine Abhängigkeiten, k
 | `content/readings.js` | Lesungen für japanische Wörter in deutschen Erklärungen |
 | `js/app.js` | Ansichten und Ablauf |
 | `js/writing.js` | Schreibfeld und Prüfung der Striche |
-| `js/speech.js` | Vorlesen und Auswahl der Stimmen |
+| `js/speech.js` | Abspielen der Aufnahmen |
+| `audio/` | Fertige Aufnahmen, normal und langsam |
+| `tools/stimmen.mjs` | Erzeugt die Aufnahmen mit VOICEVOX |
+| `tools/besetzung.mjs` | Welche Stimme welche Figur spricht, und korrigierte Betonungen |
 | `js/recorder.js` | Eigene Aufnahme |
 | `js/store.js` | Fortschritt, nur auf diesem Gerät |
 | `sw.js` | Offline-Betrieb. Neue Dateien hier eintragen |
+
+## Aufnahmen neu erzeugen
+
+Nur nötig, wenn sich gesprochene Texte ändern. Braucht [VOICEVOX Engine](https://github.com/VOICEVOX/voicevox_engine) (hier lokal in `.voicevox/`, nicht Teil des Projekts) und ffmpeg.
+
+```bash
+.voicevox/run --host 127.0.0.1 --port 50021
+```
+
+In einem zweiten Terminal:
+
+```bash
+node tools/stimmen.mjs
+```
+
+Mit `--pruefen` zeigt das Werkzeug nur die Betonung jedes Satzes. VOICEVOX liegt dabei manchmal falsch, also neue Wörter immer mit einem Wörterbuch vergleichen und in `tools/besetzung.mjs` korrigieren.
+
+## Stimmen
+
+VOICEVOX:春日部つむぎ, VOICEVOX:白上虎太郎, VOICEVOX:玄野武宏, VOICEVOX:九州そら
+
+Für die Aufnahmen gelten die Regeln von [VOICEVOX](https://voicevox.hiroshiba.jp/term/) und der jeweiligen Stimme. Sie sind Teil dieser App und nicht als loses Audiomaterial zur Weitergabe gedacht.
 
 ## Einen neuen Tag anlegen
 

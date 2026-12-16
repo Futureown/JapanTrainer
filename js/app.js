@@ -1,7 +1,7 @@
 import day1 from "../content/day01.js";
 import { h, jp, plain, rich, shuffle } from "./dom.js";
 import { isDone, markDone } from "./store.js";
-import { speak, playAll, stop, unlockAudio, voicesReady } from "./speech.js";
+import { speak, playAll, stop, unlockAudio } from "./speech.js";
 import { Recorder, RecorderError } from "./recorder.js";
 import { writingPad } from "./writing.js";
 import { face } from "./faces.js";
@@ -13,6 +13,13 @@ const OUTLINE = [
   "„Ich“ und was es verrät", "„Ich“ im Streit und im Ernst", "Ausrufe", "Staunen und Zweifeln", "Satzenden ね und よ",
   "Satzenden な und ぞ", "Wiederholung nur per Gehör", "Erste Verben", "Verneinen", "„Lass uns …“",
   "Verkürzungen", "Schnelles Reden", "Höflich, locker, grob", "Abschlussszene ohne Untertitel",
+];
+
+const CREDITS = [
+  ["春日部つむぎ", "https://tsumugi-official.studio.site/rule"],
+  ["白上虎太郎", "https://www.virvoxproject.com/voicevoxの利用規約"],
+  ["玄野武宏", "https://www.virvoxproject.com/voicevoxの利用規約"],
+  ["九州そら", "https://zunko.jp/con_ongen_kiyaku.html"],
 ];
 
 const STEPS = [
@@ -460,17 +467,12 @@ function viewDone(day, result) {
   );
 }
 
-async function viewHome() {
+function viewHome() {
   const day = days[0];
   const next = STEPS.find((x) => !isDone(day.id, x.key));
   const started = STEPS.some((x) => isDone(day.id, x.key));
-  const warning = h("div", { class: "warn", hidden: true, role: "alert" },
-    h("strong", {}, "Keine japanische Stimme gefunden. "),
-    "Lade in den Systemeinstellungen unter Bedienungshilfen bei den vorgelesenen Inhalten eine japanische Stimme, zum Beispiel Kyoko, und öffne die Seite neu.");
-
   show(
     h("header", { class: "bar" }, h("span", { class: "home" }, "JapanTrainer")),
-    warning,
     h("main", { class: "start" },
       h("section", { class: "cover" },
         h("div", { class: "cover-art", "aria-hidden": "true" },
@@ -494,9 +496,11 @@ async function viewHome() {
         h("h2", {}, "Deine zwei Wochen"),
         h("ol", { class: "weeks" }, OUTLINE.map((t, i) =>
           h("li", { class: i === 0 ? "today" : "" }, h("b", {}, i + 1), h("span", {}, rich(t))))),
-        h("p", { class: "fine" }, "Tag 2 bis 14 sind geplant, aber noch nicht gebaut."))),
+        h("p", { class: "fine" }, "Tag 2 bis 14 sind geplant, aber noch nicht gebaut.")),
+      h("footer", { class: "fine" },
+        h("p", {}, "Stimmen: ", CREDITS.map(([name, url], i) => [i ? ", " : "", h("a", { href: url, lang: "ja" }, `VOICEVOX:${name}`)])),
+        h("p", {}, "Die Sätze sind künstlich gesprochen. Bitte verwende die Aufnahmen nicht außerhalb dieser App weiter."))),
   );
-  warning.hidden = await voicesReady();
 }
 
 function route() {
@@ -513,6 +517,14 @@ function route() {
 addEventListener("pointerdown", unlockAudio, { once: false, passive: true });
 addEventListener("keydown", unlockAudio);
 addEventListener("hashchange", route);
+let toastTimer;
+document.addEventListener("tonfehler", () => {
+  const toast = document.getElementById("toast");
+  toast.textContent = "Der Ton konnte nicht geladen werden. Prüfe deine Internetverbindung und tippe noch mal.";
+  toast.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => (toast.hidden = true), 5000);
+});
 route();
 
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});

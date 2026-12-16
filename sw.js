@@ -1,6 +1,6 @@
 // Macht die App offline nutzbar: online immer die neueste Fassung, sonst die gespeicherte.
 
-const CACHE = "japantrainer-1";
+const CACHE = "japantrainer-2";
 const FILES = [
   "./", "index.html", "manifest.webmanifest", "css/style.css",
   "js/app.js", "js/dom.js", "js/store.js", "js/speech.js", "js/recorder.js", "js/writing.js", "js/faces.js",
@@ -9,7 +9,13 @@ const FILES = [
 ];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
+  e.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    const list = await (await fetch("audio/liste.json", { cache: "no-cache" })).json();
+    const clips = Object.values(list).flatMap((name) => [`audio/${name}.mp3`, `audio/${name}-langsam.mp3`]);
+    await cache.addAll([...FILES, "audio/liste.json", ...clips].map((url) => new Request(url, { cache: "no-cache" })));
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener("activate", (e) => {

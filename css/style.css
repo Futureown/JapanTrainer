@@ -68,7 +68,7 @@ a { color: inherit; }
 .lead { font-size: 1.125rem; color: var(--soft); max-width: 38rem; }
 .fine { font-size: 0.9rem; color: var(--soft); }
 .tip { border: 2px solid var(--ink); background: var(--panel); padding: 0.8rem 1rem; max-width: 38rem; }
-.warn { border: 2px solid var(--bad); padding: 0.8rem 1rem; margin-bottom: 1rem; }
+#toast { position: fixed; z-index: 5; inset: auto 1rem calc(6rem + env(safe-area-inset-bottom)); max-width: 30rem; margin: 0 auto; padding: 0.8rem 1rem; background: var(--ink); color: var(--paper); }
 
 /* Japanischer Text */
 .jp { font-family: var(--jp); }
@@ -147,6 +147,7 @@ a { color: inherit; }
 .weeks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 0.1rem 1.5rem; margin-bottom: 0.9rem; }
 .weeks li { display: flex; gap: 0.7rem; padding: 0.3rem 0; color: var(--soft); }
 .weeks b { min-width: 1.6rem; text-align: right; font-variant-numeric: tabular-nums; }
+.start footer { display: grid; gap: 0.3rem; border-top: 2px solid var(--rule); padding-top: 1rem; }
 .weeks .today { color: var(--ink); font-weight: 600; }
 
 /* Lektion */

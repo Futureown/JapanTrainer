@@ -1,5 +1,7 @@
 // Nimmt die eigene Stimme auf. Die Aufnahme bleibt im Arbeitsspeicher und verlässt das Gerät nicht.
 
+import { mediaMode } from "./speech.js";
+
 const MAX_MS = 6000;
 
 export class RecorderError extends Error {}
@@ -22,9 +24,11 @@ export class Recorder {
       throw new RecorderError("Dieser Browser kann nicht aufnehmen. Safari und Chrome können es.");
     }
     let stream;
+    mediaMode("auto");
     try {
       stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     } catch (err) {
+      mediaMode("playback");
       throw new RecorderError(
         err.name === "NotFoundError"
           ? "Es ist kein Mikrofon angeschlossen."
@@ -55,6 +59,7 @@ export class Recorder {
       clearTimeout(limit);
       stream.getTracks().forEach((t) => t.stop()); // sonst bleibt der Ton auf dem iPhone leise
       ctx.close();
+      mediaMode("playback");
       if (this.url) URL.revokeObjectURL(this.url);
       this.url = URL.createObjectURL(new Blob(chunks, { type: rec.mimeType }));
       onDone?.({ silent: peak < 0.02 });
