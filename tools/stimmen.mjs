@@ -11,6 +11,7 @@ import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { accents, voices } from "./besetzung.mjs";
+import { glide, longVowels, seam, stretch } from "./klang.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(ROOT, "audio");
@@ -56,9 +57,9 @@ function styleId({ name, style }) {
 
 async function makeQuery(say, voice) {
   const speaker = styleId(voice);
-  const query = await (await api("/audio_query", { text: say, speaker })).json();
-  const moras = query.accent_phrases.flatMap((p) => p.moras);
-  if (voice.single && moras.length === 1) moras[0].vowel_length = voice.single; // einzelne Zeichen sonst zu kurz
+  // Ein einzelner kurzer Vokal klingt rau und bricht ab. Über zwei Silben gesprochen wird er ruhig.
+  const single = [...say].length === 1;
+  const query = await (await api("/audio_query", { text: single ? `${say}ー` : say, speaker })).json();
   const want = accents[say];
   if (want) {
     if (want.length !== query.accent_phrases.length) {
@@ -71,7 +72,45 @@ async function makeQuery(say, voice) {
       query.changed = before;
     }
   }
-  return { query, speaker };
+  const moras = query.accent_phrases.flatMap((p) => p.moras);
+  if (single) {
+    const top = Math.max(...moras.map((m) => m.pitch));
+    moras.forEach((m, i) => Object.assign(m, { vowel_length: i ? 0.2 : 0.17, pitch: i ? top - 0.07 : top }));
+  } else if (voice.takt && moras.every((m) => !m.consonant)) {
+    moras.forEach((m, i) => (m.vowel_length = (voice.takt + (i === moras.length - 1 ? 0.04 : 0)) * voice.speed));
+  }
+  return { query, speaker, single };
+}
+
+const RATE = 12000;
+
+/** Holt die Töne aus der WAV-Datei (24 kHz, 16 Bit, mono) und halbiert die Rate. Genügt zum Messen. */
+function samplesOf(wav) {
+  const at = wav.indexOf("data") + 8;
+  const out = new Float32Array((wav.length - at) >> 2);
+  for (let i = 0; i < out.length; i++) out[i] = (wav.readInt16LE(at + i * 4) + wav.readInt16LE(at + i * 4 + 2)) / 65536;
+  return out;
+}
+
+/** Spricht einen Satz. Enthält er lange Laute, gewinnt die Fassung mit dem glattesten Übergang. */
+async function speakSmooth(query, speaker, speed) {
+  const base = { ...query, speedScale: speed, prePhonemeLength: 0.06, postPhonemeLength: 0.12, outputStereo: false };
+  const synth = async (q) => Buffer.from(await (await api("/synthesis", { speaker }, q)).arrayBuffer());
+  if (!longVowels(base).length) return { wav: await synth(base) };
+  let best;
+  for (const longer of [1, 1.12, 1.25]) {
+    for (const shift of [0, -0.04, 0.04]) {
+      const q = glide(stretch(structuredClone({ ...base, pitchScale: shift }), longer));
+      const wav = await synth(q);
+      const samples = samplesOf(wav);
+      const marks = longVowels(q).map((span) => seam(samples, RATE, span));
+      const dip = Math.max(...marks.map((m) => m.dip));
+      const rough = Math.max(...marks.map((m) => m.rough));
+      const score = dip + rough * 8 + Math.abs(shift) * 8 + (longer - 1);
+      if (!best || score < best.score) best = { wav, dip, rough, score };
+    }
+  }
+  return best;
 }
 
 /** Bringt alle Aufnahmen auf ähnliche Lautstärke. Erwartet 16 Bit, mono. */
@@ -107,7 +146,7 @@ const counter = {};
 for (const [key, { say, who, day }] of all) {
   const cast = voices[who];
   const voice = { ...cast, ...cast.lines?.[say] };
-  const { query, speaker } = await makeQuery(say, voice);
+  const { query, speaker, single } = await makeQuery(say, voice);
   console.log(`${who.padEnd(7)} ${say.padEnd(12, "　")} ${contour(query)}${query.changed ? `   (vorher ${query.changed})` : ""}`);
   if (checkOnly) continue;
   delete query.changed;
@@ -115,20 +154,14 @@ for (const [key, { say, who, day }] of all) {
   counter[prefix] = (counter[prefix] || 0) + 1;
   const name = `${prefix}-${String(counter[prefix]).padStart(2, "0")}`;
   for (const slow of [false, true]) {
-    const wav = Buffer.from(
-      await (
-        await api("/synthesis", { speaker }, {
-          ...query,
-          speedScale: slow ? 0.62 : voice.speed ?? 1,
-          prePhonemeLength: 0.06,
-          postPhonemeLength: 0.12,
-          outputStereo: false,
-        })
-      ).arrayBuffer(),
-    );
+    const { wav, dip, rough } = await speakSmooth(query, speaker, slow ? 0.62 : single ? 1 : voice.speed ?? 1);
+    if (dip !== undefined) console.log(`        ${slow ? "langsam" : "normal "} langer Laut: sackt ${dip.toFixed(1)} dB ab, rau ${Math.round(rough * 100)} %`);
+    const seconds = (wav.length - 44) / 48000;
+    const filters = [`volume=${level(wav).toFixed(3)}`];
+    if (single) filters.push(`afade=t=out:st=${(seconds - 0.2).toFixed(3)}:d=0.1:curve=hsin`); // weich ausklingen
     execFileSync(
       "ffmpeg",
-      ["-v", "error", "-y", "-i", "pipe:0", "-af", `volume=${level(wav).toFixed(3)}`, "-ac", "1", "-c:a", "libmp3lame", "-b:a", "64k",
+      ["-v", "error", "-y", "-i", "pipe:0", "-af", filters.join(","), "-ac", "1", "-c:a", "libmp3lame", "-b:a", "64k",
         "-map_metadata", "-1", path.join(OUT, `${name}${slow ? "-langsam" : ""}.mp3`)],
       { input: wav },
     );

@@ -1,9 +1,9 @@
 // Wer spricht wen, und wie wird betont?
 
 export const voices = {
-  // Lernstimme für Zeichen und Wörter. Gewählt, weil ihre fünf Vokale am klarsten getrennt sind:
-  // Das う von 九州そら lag mit rund 2070 Hz (F2) so hell, dass es fast wie い klang, hier sind es rund 1650 Hz.
-  wort: { name: "冥鳴ひまり", style: "ノーマル", speed: 0.9, single: 0.3 },
+  // Lernstimme für Zeichen und Wörter: klar, nicht gehaucht, alle fünf Vokale gut getrennt.
+  // takt: Länge einer Silbe in Sekunden, damit いえ und いいえ sich genau um einen Schlag unterscheiden.
+  wort: { name: "栗田まろん", style: "ノーマル", speed: 0.9, takt: 0.17 },
   yuki: { name: "春日部つむぎ", style: "ノーマル" },
   haru: { name: "白上虎太郎", style: "ふつう", speed: 0.95 },
   ren: {
