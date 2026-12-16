@@ -40,7 +40,7 @@ export default {
     },
     {
       char: "う", romaji: "u",
-      sound: "Zwischen u und ü. Nicht die Lippen vorschieben wie beim deutschen u.",
+      sound: "Sprich ein deutsches u und entspann dabei die Lippen. Es klingt dadurch heller, ein wenig Richtung ü, aber nie wie i.",
       hook: "Ein U, das auf die Seite gekippt ist und einen kleinen Hut trägt.",
       strokes: [
         "M31 14 C45 18 60 20 76 19",

@@ -16,6 +16,7 @@ const OUTLINE = [
 ];
 
 const CREDITS = [
+  ["冥鳴ひまり", "https://meimeihimari.wixsite.com/himari/terms-of-use"],
   ["春日部つむぎ", "https://tsumugi-official.studio.site/rule"],
   ["白上虎太郎", "https://www.virvoxproject.com/voicevoxの利用規約"],
   ["玄野武宏", "https://www.virvoxproject.com/voicevoxの利用規約"],

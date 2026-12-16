@@ -57,6 +57,8 @@ function styleId({ name, style }) {
 async function makeQuery(say, voice) {
   const speaker = styleId(voice);
   const query = await (await api("/audio_query", { text: say, speaker })).json();
+  const moras = query.accent_phrases.flatMap((p) => p.moras);
+  if (voice.single && moras.length === 1) moras[0].vowel_length = voice.single; // einzelne Zeichen sonst zu kurz
   const want = accents[say];
   if (want) {
     if (want.length !== query.accent_phrases.length) {
