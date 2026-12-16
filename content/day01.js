@@ -14,7 +14,7 @@ export default {
     yuki: { name: "Yuki", jp: "ユキ", note: "sitzt abends noch im Clubraum" },
     haru: { name: "Haru", jp: "ハル", note: "Mitschüler, freundlich" },
     ren: { name: "Ren", jp: "レン", note: "Mitschüler, selbstbewusst" },
-    sensei: { name: "Lehrkraft", jp: "{先生|せんせい}", note: "betreut den Club" },
+    sensei: { name: "Lehrer", jp: "{先生|せんせい}", note: "betreut den Club" },
   },
 
   // Striche sind Mittellinien in einem Feld von 109 x 109.
@@ -185,7 +185,7 @@ export default {
           {
             who: "sensei", jp: "{私|わたし}です。", say: "私です。", romaji: "watashi desu.",
             literal: "Ich bin-es (höflich).",
-            meant: "„Ich bin es.“ Höflich und ruhig. Mehr verrät der Satz nicht, auch nicht, ob ein Mann oder eine Frau spricht.",
+            meant: "„Ich bin es.“ Höflich und ruhig. Viele halten 私 für ein Frauenwort, aber höflich sagen es alle, auch Männer wie hier.",
             anime: "です hinter der Tür heißt: Da steht jemand, mit dem man nicht herumalbert.",
             real: "私 mit です ist deine sichere Wahl gegenüber allen, die du nicht gut kennst.",
           },
@@ -239,7 +239,7 @@ export default {
     },
     {
       jp: "{私|わたし}です。", say: "私です。", who: "sensei",
-      q: "Du hörst nur diesen Satz. Was weißt du sicher?",
+      q: "Du liest nur diesen Satz, ohne Stimme. Was weißt du sicher?",
       options: ["Eine Frau spricht", "Jemand spricht höflich", "Die Person ist älter"],
       right: 1,
       why: "Höflich gesprochen nutzen alle 私. Nur im lockeren Gespräch klingt es eher weiblich. Hier zeigt です, dass es höflich ist.",

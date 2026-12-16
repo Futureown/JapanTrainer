@@ -51,7 +51,7 @@ Mit `--pruefen` zeigt das Werkzeug nur die Betonung jedes Satzes. VOICEVOX liegt
 
 ## Stimmen
 
-VOICEVOX:栗田まろん, VOICEVOX:春日部つむぎ, VOICEVOX:白上虎太郎, VOICEVOX:玄野武宏, VOICEVOX:九州そら
+VOICEVOX:栗田まろん, VOICEVOX:春日部つむぎ, VOICEVOX:白上虎太郎, VOICEVOX:玄野武宏, VOICEVOX:青山龍星
 
 Für die Aufnahmen gelten die Regeln von [VOICEVOX](https://voicevox.hiroshiba.jp/term/) und der jeweiligen Stimme. Sie sind Teil dieser App und nicht als loses Audiomaterial zur Weitergabe gedacht.
 

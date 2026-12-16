@@ -10,7 +10,7 @@ export const voices = {
     name: "玄野武宏", style: "ノーマル",
     lines: { "おい！レンだ！": { style: "ツンギレ" }, "おい！": { style: "ツンギレ" } },
   },
-  sensei: { name: "九州そら", style: "ノーマル", speed: 0.92 },
+  sensei: { name: "青山龍星", style: "ノーマル", speed: 0.95 },
 };
 
 // Betonung nach Tokioter Standard, je Wortgruppe: die Silbe, nach der die Stimme fällt.

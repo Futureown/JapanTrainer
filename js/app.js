@@ -20,7 +20,7 @@ const CREDITS = [
   ["春日部つむぎ", "https://tsumugi-official.studio.site/rule"],
   ["白上虎太郎", "https://www.virvoxproject.com/voicevoxの利用規約"],
   ["玄野武宏", "https://www.virvoxproject.com/voicevoxの利用規約"],
-  ["九州そら", "https://zunko.jp/con_ongen_kiyaku.html"],
+  ["青山龍星", "https://www.virvoxproject.com/voicevoxの利用規約"],
 ];
 
 const STEPS = [
